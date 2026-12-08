@@ -165,4 +165,18 @@ test('Concurrency filters remain fixed-size even with 1,000 records',async()=>{
   assert(captures.some(([k,v])=>k==='game_state->revision'&&v===1000));assert(captures.every(([,v])=>typeof v==='number'||v===null));
 });
 
+
+test('Rematch atomically saves winner, clones teams and ladder, and does not count pending game',async()=>{
+ const a=setup({sharedRounds:[round('r',null)],activeSharedRoundId:'r'});await a.init();await a.act("selectedSharedWinner=2;selectedSharedRoundId='r';recordSharedWinner(true);recordSharedWinner(true)");
+ const s=a.state();assert.equal(s.sharedRounds.length,2);assert.equal(s.sharedRounds[0].winnerTeam,2);assert.equal(s.sharedRounds[1].winnerTeam,null);assert.deepEqual(s.sharedRounds[1].team1,s.sharedRounds[0].team1);assert.deepEqual(s.sharedRounds[1].team2,s.sharedRounds[0].team2);assert.deepEqual(s.sharedRounds[1].paths,s.sharedRounds[0].paths);assert.equal(s.activeSharedRoundId,s.sharedRounds[1].id);assert.equal(a.run('getPlayerStats().민진.wins'),1);assert.equal(a.writes,1);
+});
+test('Rematch save failure changes neither outcome nor assignment and retry succeeds',async()=>{
+ const a=setup({sharedRounds:[round('r',null)],activeSharedRoundId:'r'});await a.init();a.setWriteError(Error('offline'));await a.act("selectedSharedWinner=1;selectedSharedRoundId='r';recordSharedWinner(true)");assert.equal(a.server.sharedRounds.length,1);assert.equal(a.server.sharedRounds[0].winnerTeam,null);a.setWriteError(null);await a.act('recordSharedWinner(true)');assert.equal(a.server.sharedRounds.length,2);
+});
+test('Lost rematch response and retry cannot duplicate a rematch',async()=>{
+ const a=setup({sharedRounds:[round('r',null)],activeSharedRoundId:'r'});await a.init();a.loseNextResponse();await a.act("selectedSharedWinner=1;selectedSharedRoundId='r';recordSharedWinner(true)");await a.act('recordSharedWinner(true)');assert.equal(a.server.sharedRounds.length,2);assert.equal(a.server.sharedRounds.filter(r=>!r.winnerTeam).length,1);
+});
+test('Concurrent winner save prevents a stale rematch from creating an extra pending game',async()=>{
+ const a=setup({revision:1,sharedRounds:[round('r',null)],activeSharedRoundId:'r'});await a.init();a.conflict(()=>{a.server={revision:2,sharedRounds:[round('r',2)],activeSharedRoundId:'r'};});await a.act("selectedSharedWinner=1;selectedSharedRoundId='r';recordSharedWinner(true)");assert.equal(a.server.sharedRounds.length,1);assert.equal(a.server.sharedRounds[0].winnerTeam,2);
+});
 (async()=>{let passed=0;for(const [name,fn] of cases){try{await fn();console.log(`PASS ${name}`);passed++;}catch(error){console.error(`FAIL ${name}\n${error.stack}`);}}console.log(`${passed}/${cases.length} passed`);if(passed!==cases.length)process.exitCode=1;})();

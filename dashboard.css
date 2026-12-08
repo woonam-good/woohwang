@@ -1,4 +1,5 @@
-/* Presentation only. Existing artwork, controls, IDs and app.js stay intact. */
+/* Presentation overrides; original artwork is retained. */
+.shared-outcome-actions #cancelSharedAssignment { grid-column: 1 / -1; }
 :root {
   --ink: #202329;
   --muted: #737984;

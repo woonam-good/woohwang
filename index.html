@@ -7,7 +7,7 @@
     <title>돈바람 장부 | 스코어보드</title>
     <link rel="stylesheet" href="styles.css?v=synergy-board-20260920" />
     <link rel="stylesheet" href="theme.css?v=settlement-reset-20260930" />
-    <link rel="stylesheet" href="dashboard.css?v=shadcn-20261015" />
+    <link rel="stylesheet" href="dashboard.css?v=rematch-20261208" />
   </head>
   <body>
     <a class="skip-link" href="#mainContent">본문으로 이동</a>
@@ -63,7 +63,7 @@
         <p class="shared-live-status" id="sharedLiveStatus">아직 공유된 3:3 팀 배정이 없습니다.</p>
         <div class="ladder-layout shared-ladder-layout">
           <div class="ladder-board" aria-label="실시간 3:3 팀 배정 사다리"><canvas id="sharedLadderCanvas" width="760" height="330"></canvas><div class="ladder-players" id="sharedLadderPlayers"></div><div class="ladder-targets" id="sharedLadderTargets" aria-label="도착 팀"></div></div>
-          <aside class="assignment-panel shared-assignment-panel"><p class="assignment-label">3 VS 3 MATCH</p><button class="primary-button shared-draw-button" id="drawSharedTeams" type="button">3:3 팀 배정 <span class="go-badge">GO</span></button><div id="sharedAssignmentEmpty" class="assignment-empty">3:3 팀 배정 버튼을 눌러<br />모두의 팀을 정해보세요.</div><div id="sharedAssignmentResult" hidden></div><div id="sharedOutcomeForm" class="shared-outcome-form" hidden><p>경기 후 이긴 팀을 선택한 다음 결과를 저장하세요.</p><div class="shared-winner-options"><button type="button" data-winner="1" aria-pressed="false">1 TEAM 승리</button><button type="button" data-winner="2" aria-pressed="false">2 TEAM 승리</button></div><p id="sharedOutcomeSelection" class="shared-outcome-selection">승리 팀을 선택해 주세요.</p><div class="shared-outcome-actions"><button type="button" id="saveSharedWinner" class="shared-save-button" disabled>결과 저장</button><button type="button" id="cancelSharedAssignment" class="shared-cancel-button">팀 배정 취소</button></div></div></aside>
+          <aside class="assignment-panel shared-assignment-panel"><p class="assignment-label">3 VS 3 MATCH</p><button class="primary-button shared-draw-button" id="drawSharedTeams" type="button">3:3 팀 배정 <span class="go-badge">GO</span></button><div id="sharedAssignmentEmpty" class="assignment-empty">3:3 팀 배정 버튼을 눌러<br />모두의 팀을 정해보세요.</div><div id="sharedAssignmentResult" hidden></div><div id="sharedOutcomeForm" class="shared-outcome-form" hidden><p>경기 후 이긴 팀을 선택한 다음 결과를 저장하세요.</p><div class="shared-winner-options"><button type="button" data-winner="1" aria-pressed="false">1 TEAM 승리</button><button type="button" data-winner="2" aria-pressed="false">2 TEAM 승리</button></div><p id="sharedOutcomeSelection" class="shared-outcome-selection">승리 팀을 선택해 주세요.</p><div class="shared-outcome-actions"><button type="button" id="saveSharedWinner" class="shared-save-button" disabled>결과 저장</button><button type="button" id="rematchSharedWinner" class="shared-save-button" title="선택한 승리 결과를 저장하고 같은 팀으로 다음 경기를 시작합니다" disabled>리매치</button><button type="button" id="cancelSharedAssignment" class="shared-cancel-button">팀 배정 취소</button></div></div></aside>
         </div>
       </section>
       <aside class="section settlement-panel" id="settlementPanel" aria-labelledby="settlementTitle">
@@ -148,6 +148,6 @@
       </section>
     </div>
    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js?v=audit-20261015"></script>
+<script src="app.js?v=rematch-20261208"></script>
   </body>
 </html>
